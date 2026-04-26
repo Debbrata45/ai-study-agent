@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Agent</title>
+    <meta name="description" content="AI Study Agent detecting distractions to keep you focused.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Monitor Page -->
+        <section id="monitor-page" class="page active">
+            <header>
+                <h1>AI Study Agent</h1>
+                <p class="project-brief">
+                    Stay focused with real-time AI monitoring. This agent detects phone usage 
+                    and sleeping to keep you on track. It will alert you when distracted.
+                </p>
+                <button id="nav-to-dashboard" class="btn btn-secondary">
+                    <i data-lucide="layout-dashboard"></i> Student Dashboard
+                </button>
+            </header>
+
+            <div class="main-content">
+                <div class="video-container">
+                    <video id="webcam" autoplay playsinline muted></video>
+                    <canvas id="capture-canvas" style="display: none;"></canvas>
+                    <div class="overlay" id="video-overlay">
+                        <p>Camera is Off</p>
+                    </div>
+                </div>
+                <div class="debug-panel" style="margin-top: 10px; margin-bottom: 15px; font-size: 0.85rem; color: #94a3b8; text-align: center;">
+                    Raw API Output: <span id="debug-output">Waiting for camera...</span>
+                </div>
+
+                <div class="controls">
+                    <button id="start-camera" class="btn btn-primary">
+                        <i data-lucide="camera"></i> Start Monitoring
+                    </button>
+                    <button id="stop-camera" class="btn btn-danger hidden">
+                        <i data-lucide="camera-off"></i> Stop
+                    </button>
+                </div>
+
+                <div class="status-panel">
+                    <div class="metric">
+                        <span class="metric-label">Focus Score</span>
+                        <div class="score-display">
+                            <span id="focus-score-value">100</span>%
+                        </div>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Current Status</span>
+                        <div id="current-status" class="status-badge status-good">Focused</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard-page" class="page">
+            <header>
+                <h1>Student Dashboard</h1>
+                <p class="project-brief">Review your study session statistics and focus history.</p>
+                <button id="nav-to-monitor" class="btn btn-secondary">
+                    <i data-lucide="arrow-left"></i> Back to Monitor
+                </button>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="clock"></i></div>
+                    <div class="stat-details">
+                        <h3>Study Time</h3>
+                        <p id="total-time">0m 0s</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="target"></i></div>
+                    <div class="stat-details">
+                        <h3>Avg Focus Score</h3>
+                        <p id="avg-focus">100%</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon alert-icon"><i data-lucide="bell-ring"></i></div>
+                    <div class="stat-details">
+                        <h3>Total Alerts</h3>
+                        <p id="total-alerts">0</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alerts-breakdown stat-card">
+                <h3>Alert Breakdown</h3>
+                <ul class="breakdown-list">
+                    <li><span>Phone Usage:</span> <span id="phone-alerts">0</span></li>
+                    <li><span>Sleeping/Eyes Closed:</span> <span id="sleep-alerts">0</span></li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
